@@ -2,23 +2,11 @@ import React from 'react';
 import {getContent} from '../content/content';
 
 const isVideo=src=>/\.(mp4|webm|mov|ogg)(\?.*)?$/i.test(String(src||'').split('?')[0])||String(src||'').includes('/video/upload/');
-function LazyShowcaseVideo({src,poster,label}) {
- const ref=React.useRef(null),[near,setNear]=React.useState(false),[visible,setVisible]=React.useState(false);
- React.useEffect(()=>{const node=ref.current;if(!node)return;
-  if(!('IntersectionObserver' in window)){setNear(true);setVisible(true);return;}
-  const observer=new IntersectionObserver(([entry])=>{setVisible(entry.isIntersecting);if(entry.isIntersecting)setNear(true);},{rootMargin:'160px 0px',threshold:0.25});
-  observer.observe(node);return()=>observer.disconnect();
- },[]);
- React.useEffect(()=>{const node=ref.current;if(!node)return;
-  if(visible){const attempt=node.play();if(attempt&&attempt.catch)attempt.catch(()=>{});}else node.pause();
- },[visible,near]);
- return <video ref={ref} src={near?src:undefined} poster={poster||undefined} muted loop playsInline preload="none" aria-label={label}/>;
-}
 function ShowcaseMedia({item}) {
  const src=item.src||item.preview||item.url;
  const video=item.type==='video'||(item.type!=='image'&&isVideo(src));
  return video
-  ? <LazyShowcaseVideo src={src} poster={item.thumbnail} label={item.title||'Featured campaign film'}/>
+  ? <video src={src} poster={item.thumbnail||undefined} muted loop autoPlay playsInline preload="metadata" aria-label={item.title||'Featured campaign film'}/>
   : <img src={item.thumbnail||src} alt={item.alt||item.title||'Featured creative work'} loading="lazy" decoding="async"/>;
 }
 
