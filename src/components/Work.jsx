@@ -126,7 +126,45 @@ function ProjectPage({project,index,total,onClose,onNext,onPrevious}){
  .case-gallery-item{animation:none}
  .case-media{border-radius:2px}
  @media(max-width:760px){.case-gallery-item.portrait,.case-gallery-item.landscape,.case-gallery-item.square{grid-column:span 6}}
-`}</style>
+`}
+ /* Editorial project archive — applies inside an opened project only */
+ .case-gallery{max-width:1320px;margin:0 auto}
+ .case-gallery-heading{padding-bottom:22px;border-bottom:1px solid #edc6d8}
+ .case-gallery-grid{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2.2vw,32px);row-gap:clamp(42px,6vw,82px);align-items:start}
+ .case-gallery-item{min-width:0;position:relative}
+ .case-gallery-item.editorial-asset-0{grid-column:2/span 10;margin-bottom:clamp(4px,1vw,14px)}
+ .case-gallery-item.editorial-asset-0 .case-media{aspect-ratio:16/9}
+ .case-gallery-item.editorial-asset-1{grid-column:1/span 5;margin-top:clamp(12px,3vw,42px)}
+ .case-gallery-item.editorial-asset-1 .case-media{aspect-ratio:4/5}
+ .case-gallery-item.editorial-asset-2{grid-column:7/span 6;margin-top:clamp(70px,10vw,135px)}
+ .case-gallery-item.editorial-asset-2 .case-media{aspect-ratio:5/4}
+ .case-gallery-item.editorial-asset-3{grid-column:2/span 10}
+ .case-gallery-item.editorial-asset-3 .case-media{aspect-ratio:16/9}
+ .case-gallery-item.editorial-asset-4{grid-column:1/span 4;margin-top:clamp(20px,4vw,55px)}
+ .case-gallery-item.editorial-asset-4 .case-media{aspect-ratio:4/5}
+ .case-gallery-item.editorial-asset-5{grid-column:6/span 7}
+ .case-gallery-item.editorial-asset-5 .case-media{aspect-ratio:5/4}
+ .case-media{background:#f7e3ed;border-radius:2px}
+ .case-media img,.case-media video{background:#f7e3ed;object-fit:contain}
+ .case-caption{align-items:flex-start;padding:14px 2px 0;margin-top:12px;border-color:#edc6d8}
+ .case-caption strong{font:500 14px/1.5 var(--sans);max-width:72%;color:#35152d}
+ .case-caption span{font-size:8px;line-height:1.6;letter-spacing:1.2px;color:#a65a82}
+ .case-gallery-item a{font-weight:600!important;letter-spacing:1.3px!important}
+ @media(max-width:760px){
+  .case-gallery-grid{column-gap:14px;row-gap:36px}
+  .case-gallery-item.editorial-asset-0{grid-column:1/-1}
+  .case-gallery-item.editorial-asset-1{grid-column:1/span 6;margin-top:0}
+  .case-gallery-item.editorial-asset-2{grid-column:8/span 5;margin-top:50px}
+  .case-gallery-item.editorial-asset-3{grid-column:1/-1}
+  .case-gallery-item.editorial-asset-4{grid-column:1/span 5;margin-top:0}
+  .case-gallery-item.editorial-asset-5{grid-column:7/span 6}
+ }
+ @media(max-width:480px){
+  .case-gallery-grid{grid-template-columns:1fr;row-gap:34px}
+  .case-gallery-item.editorial-asset-0,.case-gallery-item.editorial-asset-1,.case-gallery-item.editorial-asset-2,.case-gallery-item.editorial-asset-3,.case-gallery-item.editorial-asset-4,.case-gallery-item.editorial-asset-5{grid-column:1/-1;margin-top:0}
+  .case-gallery-item.editorial-asset-0 .case-media,.case-gallery-item.editorial-asset-1 .case-media,.case-gallery-item.editorial-asset-2 .case-media,.case-gallery-item.editorial-asset-3 .case-media,.case-gallery-item.editorial-asset-4 .case-media,.case-gallery-item.editorial-asset-5 .case-media{aspect-ratio:4/3}
+ }
+</style>
  <header className="case-masthead"><button onClick={onClose}>← All projects</button><div className="case-masthead-brand">diya<span>✳</span>studio</div><button onClick={onClose}>Close ×</button></header>
  <div className="case-page-inner"><div className="case-topline"><span>THE CREATIVE FILES / {number}</span><span>Strategy · Storytelling · Execution</span></div>
  <section className="case-intro"><div><div className="case-eyebrow">PROJECT {number} / {project.client||'Independent work'}</div><h1>{project.label}</h1><p className="case-intro-deck">{project.headline}</p></div><div className="case-facts"><div className="case-fact"><small>Brand</small><strong>{project.client||'Independent project'}</strong></div><div className="case-fact"><small>My role</small><strong>{project.role||'Strategy & creative'}</strong></div><div className="case-fact"><small>Focus</small><strong>{(project.subcats||[]).slice(0,2).join(' · ')||'Brand storytelling'}</strong></div></div></section>
@@ -134,7 +172,7 @@ function ProjectPage({project,index,total,onClose,onNext,onPrevious}){
  
  <section className="case-gallery"><div className="case-gallery-heading"><div><div className="case-section-label">THE CAMPAIGN ARCHIVE</div><h2>The work. <i>In focus.</i></h2></div><span className="case-gallery-count">{String(shown.length).padStart(2,'0')} ASSETS</span></div>
  {tags.length>0&&<div className="case-filters"><button className={filter==='All'?'active':''} onClick={()=>setFilter('All')}>All work</button>{tags.map(tag=><button key={tag} className={filter===tag?'active':''} onClick={()=>setFilter(tag)}>{tag}</button>)}</div>}
- <div className="case-gallery-grid">{shown.length?shown.map((item,i)=><article key={item.id||i} className={'case-gallery-item '+(item.orientation==='portrait'?'portrait':item.orientation==='square'?'square':'landscape')} style={{'--i':i}}><Media item={item}/>{(item.caption||item.title)&&<div className="case-caption"><strong>{item.caption||item.title}</strong><span>{(item.tags||[]).slice(0,2).join(" / ")}</span></div>}{item.href&&<a href={item.href} target="_blank" rel="noreferrer" style={{display:'inline-block',marginTop:9,font:'800 9px var(--sans)',letterSpacing:1,textTransform:'uppercase',color:'#ff2993',textDecoration:'none'}}>See it in the wild ↗</a>}</article>):<div className="case-empty">Additional creative from this project will be added here.</div>}</div></section>
+ <div className="case-gallery-grid">{shown.length?shown.map((item,i)=><article key={item.id||i} className={'case-gallery-item editorial-asset editorial-asset-'+(i%6)+' '+(item.orientation==='portrait'?'portrait':item.orientation==='square'?'square':'landscape')} style={{'--i':i}}><Media item={item}/>{(item.caption||item.title)&&<div className="case-caption"><strong>{item.caption||item.title}</strong><span>{(item.tags||[]).slice(0,2).join(" / ")}</span></div>}{item.href&&<a href={item.href} target="_blank" rel="noreferrer" style={{display:'inline-block',marginTop:9,font:'800 9px var(--sans)',letterSpacing:1,textTransform:'uppercase',color:'#ff2993',textDecoration:'none'}}>See it in the wild ↗</a>}</article>):<div className="case-empty">Additional creative from this project will be added here.</div>}</div></section>
  {project.result&&<section className="case-impact"><div><div className="case-section-label">THE OUTCOME</div><h2>The result.</h2></div><p>{project.result}</p></section>}
  <nav className="case-bottom-nav"><button onClick={onPrevious}>← Previous project</button><span className="case-gallery-count">{number} / {String(total).padStart(2,'0')}</span><button onClick={onNext}>Next project →</button></nav></div></div>;
 }
@@ -152,8 +190,7 @@ const assetTagAliases={
  'Influencer Marketing':'Influencer Content',
 };
 const normalizeAssetTags=(tags,allowed)=>[...new Set((tags||[]).map(tag=>assetTagAliases[tag]||tag).filter(tag=>allowed.includes(tag)))];
-function CardMedia({src,alt}){const ref=useRef(null),[visible,setVisible]=useState(false);const video=isVideo(src,'auto');useEffect(()=>{if(!video||!ref.current)return;const node=ref.current;const observer=new IntersectionObserver(([entry])=>setVisible(entry.isIntersecting&&entry.intersectionRatio>=0.15),{threshold:[0,0.15]});observer.observe(node);return()=>observer.disconnect()},[video]);useEffect(()=>{if(!ref.current)return;if(visible){const p=ref.current.play();if(p?.catch)p.catch(()=>{})}else ref.current.pause()},[visible]);return video?<video ref={ref} src={src} muted loop playsInline preload="metadata" aria-label={alt}/>:<img src={optimizedImage(src,1400)} alt={alt} loading="eager" decoding="async"/>}
-function ProjectCard({project,index,onOpen,style}){const count=project.assets.length,hero=project.cover||project.assets[0]?.src,video=isVideo(hero,'auto'),secondary=project.assets.find((asset,i)=>i>0&&!isVideo(asset.src,asset.type));return <button style={style} className={'project-card card-tone-'+index%5} onClick={onOpen} aria-label={'Open '+project.label+' case study'}><div className={'project-card-visual '+(video?'has-motion':'')}>{hero?<CardMedia src={hero} alt={project.label+' project'}/>:<div className="project-card-placeholder">✳</div>}{secondary&&!video&&<span className="project-card-detail"><img src={optimizedImage(secondary.thumbnail||secondary.src,500)} alt="" loading="eager" decoding="async"/></span>}<span className="project-card-index">SELECTED WORK / {String(index+1).padStart(2,'0')}</span><span className="project-card-sticker">VIEW PROJECT ↗</span><span className="project-card-media-note">{video?'MOTION STUDY':'CAMPAIGN / VISUAL STORY'}</span></div><div className="project-card-info"><div><small>{project.client||'Selected project'} · {project.subcats?.[0]||'Creative direction'}</small><h3>{project.label}</h3><p>{project.headline}</p></div><span className="project-card-count">{String(count).padStart(2,'0')}<small>FRAMES</small></span></div></button>}
+function ProjectCard({project,index,onOpen,style}){const count=project.assets.length;return <button style={style} className={'project-card card-tone-'+index%5} onClick={onOpen} aria-label={'Open '+project.label+' case study'}><div className="project-card-visual">{project.cover?<img src={optimizedImage(project.cover,1200)} alt={project.label+' project'} loading="lazy" decoding="async"/>:<div className="project-card-placeholder">✳</div>}<span className="project-card-index">NO. {String(index+1).padStart(2,'0')}</span><span className="project-card-sticker">OPEN THE STORY ↗</span><span className="project-card-spark">✳</span></div><div className="project-card-info"><div><small>{project.client||'Selected project'} · {project.subcats?.[0]||'Creative direction'}</small><h3>{project.label}</h3><p>{project.headline}</p></div><span className="project-card-count">{String(count).padStart(2,'0')}<small>ASSETS</small></span></div></button>}
 export default function Work(){
  const [filter,setFilter]=useState('All'),[active,setActive]=useState(null);
  const categorySettings=useMemo(()=>getContent('categories'),[]);
@@ -228,46 +265,6 @@ export default function Work(){
  .work-empty{background:#fce1ee;border-radius:10px;color:#8d4e70}
  @media(max-width:760px){.work-heading{padding:54px 0 45px}.work-heading p{margin-top:25px}.work-grid{row-gap:48px}}
  @media(max-width:500px){.work-playground{padding-top:85px}.work-grid{gap:42px}.project-card-info{padding-top:15px}}
-
- /* Editorial art direction — asymmetric campaign index */
- .work-playground:before{content:'SELECTED';right:-.02em;top:35px;font:400 clamp(100px,20vw,270px)/.8 var(--display);letter-spacing:-.085em;color:#fbe4ee;transform:none;white-space:nowrap}
- .work-topline{border-bottom:1px solid #e8b9d0;font-weight:500;letter-spacing:2px}
- .work-heading{align-items:end;padding:clamp(58px,8vw,112px) 0 clamp(48px,6vw,78px)}
- .work-kicker{font-size:9px;font-weight:600;letter-spacing:2.5px}
- .work-heading h2{font:400 clamp(58px,9vw,124px)/.92 var(--display);letter-spacing:-.055em;max-width:1000px}
- .work-heading h2 span{font-family:Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.065em}
- .work-heading p{font-size:13px;line-height:1.9;max-width:270px}
- .work-filters{border-top:1px solid #e8b9d0;padding:19px 0 34px}
- .work-filters-label{font-weight:500;letter-spacing:1.8px}
- .work-filters button{border-radius:2px;font-weight:500;letter-spacing:.2px}
- .work-filters button:hover{transform:translateY(-2px);rotate:0}
- .work-grid{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(18px,3.2vw,46px);row-gap:clamp(58px,8vw,112px);align-items:start}
- .project-card,.project-card:nth-child(3n+2),.project-card:nth-child(3n+3){grid-column:span 6;margin:0}
- .project-card:nth-child(4n+2){grid-column:2/span 5;margin-top:clamp(50px,7vw,100px)}
- .project-card:nth-child(4n+3){grid-column:7/span 6;margin-top:clamp(-15px,-1vw,-5px)}
- .project-card:nth-child(4n){grid-column:3/span 8;margin-top:clamp(20px,3vw,42px)}
- .project-card-visual,.project-card:nth-child(3n+2) .project-card-visual,.project-card:nth-child(3n+3) .project-card-visual{height:auto;aspect-ratio:1.12;overflow:visible;border-radius:0;background:transparent;box-shadow:none}
- .project-card:nth-child(4n+2) .project-card-visual{aspect-ratio:4/5}
- .project-card:nth-child(4n) .project-card-visual{aspect-ratio:16/9}
- .project-card-visual>img,.project-card-visual>video{width:100%;height:100%;display:block;object-fit:cover;border-radius:2px;background:#f7e2ec;transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .5s}
- .project-card-visual:after{inset:0;background:linear-gradient(180deg,rgba(34,12,29,.16),transparent 24%,transparent 70%,rgba(34,12,29,.16));opacity:.65;transition:opacity .4s}
- .project-card:hover .project-card-visual>img,.project-card:hover .project-card-visual>video{transform:scale(1.018);filter:saturate(1.08)}
- .project-card-index{top:14px;left:14px;background:#fff8fb;color:#35152d;border-radius:0;padding:9px 11px;font-size:8px;font-weight:500;letter-spacing:1.4px}
- .project-card-sticker{right:14px;bottom:14px;border-radius:0;background:#fff8fb;color:#35152d;padding:11px 14px;font-weight:500;letter-spacing:1px;transform:none}
- .project-card:hover .project-card-sticker{background:#ec4f9b;color:#fff;transform:translateY(-3px)}
- .project-card-media-note{position:absolute;z-index:2;left:14px;bottom:14px;color:#fff;font:500 8px var(--sans);letter-spacing:1.5px;opacity:.9;pointer-events:none}
- .project-card-detail{position:absolute;z-index:3;width:clamp(76px,12vw,150px);height:clamp(94px,14vw,180px);right:-18px;bottom:-24px;padding:7px;background:#fff8fb;box-shadow:0 8px 28px #35152d20;transform:rotate(4deg);pointer-events:none}
- .project-card-detail img{width:100%;height:100%;object-fit:cover;display:block}
- .project-card-info{border-top:1px solid #e8b9d0;padding:16px 2px 0;margin-top:18px}
- .project-card-info small{font-size:8px;font-weight:500;letter-spacing:1.5px}
- .project-card-info h3{font:400 clamp(26px,3.5vw,46px)/1.08 var(--display);letter-spacing:-.025em;margin:8px 0}
- .project-card-info p{font-size:12px;line-height:1.75;max-width:540px}
- .project-card-count{font:400 16px var(--display);color:#a65a82}
- .project-card-count small{font-size:8px;font-weight:500;letter-spacing:1.2px}
- .project-card:focus-visible{outline:2px solid #ec4f9b;outline-offset:8px}
- @media(max-width:760px){.project-card,.project-card:nth-child(3n+2),.project-card:nth-child(3n+3),.project-card:nth-child(4n+2),.project-card:nth-child(4n+3),.project-card:nth-child(4n){grid-column:span 6;margin:0}.project-card:nth-child(even){margin-top:45px}.project-card-visual,.project-card:nth-child(3n+2) .project-card-visual,.project-card:nth-child(3n+3) .project-card-visual{aspect-ratio:4/5;height:auto}.project-card:nth-child(4n) .project-card-visual{aspect-ratio:4/5}.project-card-detail{right:-10px;bottom:-16px}}
- @media(max-width:500px){.work-grid{grid-template-columns:1fr;row-gap:42px}.project-card,.project-card:nth-child(3n+2),.project-card:nth-child(3n+3),.project-card:nth-child(4n+2),.project-card:nth-child(4n+3),.project-card:nth-child(4n){grid-column:1;margin:0}.project-card:nth-child(even){margin-top:0}.project-card-visual,.project-card:nth-child(3n+2) .project-card-visual,.project-card:nth-child(3n+3) .project-card-visual{aspect-ratio:4/3;height:auto}.project-card-detail{width:86px;height:108px;right:-7px;bottom:-12px}.project-card-info h3{font-size:32px}}
- @media(prefers-reduced-motion:reduce){.project-card-visual>img,.project-card-visual>video{transition:none}}
 
  `}</style>
  <div className="work-playground-inner"><div className="work-topline"><span>02 / THE PORTFOLIO PLAYGROUND</span><span>{String(visible.length).padStart(2,'0')} STORIES · CLICK TO EXPLORE ↘</span></div>
