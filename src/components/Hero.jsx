@@ -1,6 +1,14 @@
 import React, { useState } from 'react';
 import { getContent } from '../content/content';
-const optimizedImage=(src)=>typeof src==='string'&&src.includes('res.cloudinary.com')?src.replace(/\\/image\\/upload\\/(?:[^/]+\\/)?(?=v\\d+\\/)/, '/image/upload/f_auto,q_auto:good,w_240,c_limit/'):src;
+const optimizedImage=(src,width=240)=>{
+ if(typeof src!=='string'||!src.includes('res.cloudinary.com'))return src;
+ const marker='/image/upload/',markerIndex=src.indexOf(marker);
+ if(markerIndex<0)return src;
+ const tail=src.slice(markerIndex+marker.length).split('/');
+ const versionIndex=tail.findIndex(part=>/^v[0-9]+$/.test(part));
+ if(versionIndex<0)return src;
+ return src.slice(0,markerIndex+marker.length)+'f_auto,q_auto:good,w_'+width+',c_limit/'+tail.slice(versionIndex).join('/');
+};
 
 export default function Hero() {
   const [primaryHover, setPrimaryHover] = useState(false);
