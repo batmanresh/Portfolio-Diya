@@ -237,7 +237,6 @@ export default function Hero() {
                   <img
                     src={optimizedImage(src)}
                     alt={`client logo ${i % clients.length + 1}`}
-                    loading="lazy"
                     decoding="async"
                     style={{
                       width: '100%',
