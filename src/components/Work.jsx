@@ -163,6 +163,61 @@ function ProjectPage({project,index,total,onClose,onNext,onPrevious}){
   .case-gallery-item.editorial-asset-0,.case-gallery-item.editorial-asset-1,.case-gallery-item.editorial-asset-2,.case-gallery-item.editorial-asset-3,.case-gallery-item.editorial-asset-4,.case-gallery-item.editorial-asset-5{grid-column:1/-1;margin-top:0}
   .case-gallery-item.editorial-asset-0 .case-media,.case-gallery-item.editorial-asset-1 .case-media,.case-gallery-item.editorial-asset-2 .case-media,.case-gallery-item.editorial-asset-3 .case-media,.case-gallery-item.editorial-asset-4 .case-media,.case-gallery-item.editorial-asset-5 .case-media{aspect-ratio:4/3}
  }
+
+ /* Playful art-direction layer for the opened case study */
+ .case-page{background-color:#fff5fa;background-image:radial-gradient(#efb9d2 1px,transparent 1px),linear-gradient(115deg,transparent 0 48%,rgba(236,79,155,.035) 48% 48.2%,transparent 48.2%);background-size:22px 22px,100% 100%}
+ .case-page-inner{position:relative}
+ .case-page-inner:before{content:"";position:absolute;z-index:0;left:clamp(2px,1.5vw,22px);top:145px;bottom:160px;border-left:1px dashed #e8a9c8;opacity:.8;pointer-events:none}
+ .case-page-inner:after{content:"✳";position:absolute;right:clamp(0px,2vw,28px);top:205px;color:#ec4f9b;font:400 clamp(28px,4vw,52px) var(--display);transform:rotate(16deg);pointer-events:none}
+ .case-topline{position:relative}
+ .case-topline:after{content:"";position:absolute;right:12%;bottom:-4px;width:7px;height:7px;border-radius:50%;background:#ec4f9b;box-shadow:0 0 0 5px #fff5fa}
+ .case-intro{position:relative}
+ .case-intro:before{content:"A CREATIVE CASE FILE";position:absolute;right:0;top:30px;border:1px solid #ec9fc2;border-radius:50px;padding:9px 14px;color:#b34e80;background:#fffafd;font:600 8px var(--sans);letter-spacing:1.6px;transform:rotate(5deg)}
+ .case-intro:after{content:"✳";position:absolute;left:-2px;bottom:2px;color:#ec4f9b;font:400 25px var(--display);transform:rotate(-15deg)}
+ .case-hero-image{overflow:visible;isolation:isolate}
+ .case-hero-image:before{content:"";position:absolute;z-index:2;inset:13px;border:1px solid rgba(255,255,255,.78);border-radius:7px;pointer-events:none}
+ .case-hero-image:after{content:"CAMPAIGN / VISUAL 01";position:absolute;z-index:3;left:-12px;bottom:24px;padding:10px 15px;background:#ec4f9b;color:white;border-radius:3px;font:600 8px var(--sans);letter-spacing:1.5px;transform:rotate(-3deg);box-shadow:4px 4px 0 #f6c5dc}
+ .case-gallery{position:relative}
+ .case-gallery:before{content:"";position:absolute;left:50%;top:175px;bottom:0;border-left:1px dashed rgba(218,111,162,.25);pointer-events:none}
+ .case-gallery-heading{position:relative}
+ .case-gallery-heading:after{content:"↗  SWIPE THROUGH THE STORY";position:absolute;right:0;top:10px;color:#c06a94;font:600 8px var(--sans);letter-spacing:1.3px}
+ .case-gallery-grid{position:relative}
+ .case-gallery-grid:before{content:"";position:absolute;z-index:0;inset:0;pointer-events:none;background:radial-gradient(circle at 8% 18%,#ec4f9b 0 3px,transparent 4px),radial-gradient(circle at 91% 35%,#d4a3ff 0 4px,transparent 5px),radial-gradient(circle at 48% 72%,#ec4f9b 0 3px,transparent 4px);opacity:.7}
+ .case-gallery-item{z-index:1}
+ .case-gallery-item:before{content:"✳  VISUAL NOTE";position:absolute;z-index:3;top:-15px;right:12px;padding:7px 10px;background:#fffafd;border:1px solid #edc1d7;border-radius:30px;color:#bd5a8a;font:600 7px var(--sans);letter-spacing:1.2px;transform:rotate(3deg)}
+ .case-gallery-item:nth-child(3n+2):before{right:auto;left:-12px;top:18px;transform:rotate(-6deg);background:#f8d8e8}
+ .case-gallery-item:nth-child(3n+3):before{content:"DETAIL / STUDY";right:-7px;top:auto;bottom:44px;transform:rotate(4deg)}
+ .case-media{position:relative;isolation:isolate;overflow:visible}
+ .case-media img,.case-media video{position:relative;z-index:1;border-radius:2px}
+ .case-media:after{content:"";position:absolute;z-index:2;inset:10px;border:1px solid rgba(236,79,155,.34);pointer-events:none;border-radius:2px}
+ .case-gallery-item:nth-child(3n+2) .case-media:after{inset:-7px 8px 8px -7px;border-color:rgba(191,139,225,.55)}
+ .case-caption{position:relative}
+ .case-caption:before{content:"";position:absolute;left:0;top:-1px;width:34px;border-top:2px solid #ec4f9b}
+ .case-caption strong{padding-top:5px}
+ .case-filters{position:relative}
+ .case-filters:before{content:"PICK A CHAPTER";align-self:center;color:#bd5a8a;font:600 8px var(--sans);letter-spacing:1.3px;margin-right:5px}
+ .case-impact{position:relative;overflow:hidden}
+ .case-impact:after{content:"✳";position:absolute;right:5%;top:-20px;color:rgba(236,79,155,.18);font:400 150px var(--display);transform:rotate(15deg);pointer-events:none}
+ .case-bottom-nav{position:relative}
+ .case-bottom-nav:before{content:"END OF FILE  ✳";position:absolute;left:50%;top:-8px;transform:translateX(-50%);padding:0 12px;background:#fff5fa;color:#bd5a8a;font:600 7px var(--sans);letter-spacing:1.5px}
+ @media(max-width:760px){
+  .case-intro:before{position:relative;display:inline-block;top:auto;right:auto;margin:0 0 15px}
+  .case-intro:after{left:auto;right:4px;bottom:-10px}
+  .case-gallery-heading:after{position:static;display:block;margin-top:12px}
+  .case-gallery:before{left:12px;top:210px}
+  .case-gallery-item:before{font-size:6px}
+  .case-hero-image:after{left:5px}
+ }
+ @media(max-width:480px){
+  .case-page-inner:before{left:3px}
+  .case-page-inner:after{right:3px;top:170px}
+  .case-gallery-item:before{top:-10px;right:5px}
+  .case-gallery-item:nth-child(3n+2):before{left:5px;top:10px}
+  .case-gallery-item:nth-child(3n+3):before{right:4px;bottom:35px}
+  .case-media:after{inset:7px}
+ }
+ @media(prefers-reduced-motion:reduce){.case-page *{scroll-behavior:auto}}
+
 `}</style>
  <header className="case-masthead"><button onClick={onClose}>← All projects</button><div className="case-masthead-brand">diya<span>✳</span>studio</div><button onClick={onClose}>Close ×</button></header>
  <div className="case-page-inner"><div className="case-topline"><span>THE CREATIVE FILES / {number}</span><span>Strategy · Storytelling · Execution</span></div>
