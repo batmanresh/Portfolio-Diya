@@ -14,9 +14,21 @@ const isVideo=src=>/\.(mp4|webm|mov|ogg)(\?.*)?$/i.test(String(src||'').split('?
 function ShowcaseMedia({item}) {
  const src=item.src||item.preview||item.url;
  const video=item.type==='video'||(item.type!=='image'&&isVideo(src));
+ const videoRef=React.useRef(null);
+ const [near,setNear]=React.useState(false),[visible,setVisible]=React.useState(false);
+ React.useEffect(()=>{
+  if(!video||!videoRef.current)return;
+  const node=videoRef.current;
+  const observer=new IntersectionObserver(([entry])=>{
+   setNear(entry.isIntersecting||entry.boundingClientRect.top<window.innerHeight+900);
+   setVisible(entry.isIntersecting&&entry.intersectionRatio>=0.15);
+  },{rootMargin:'900px 0px',threshold:[0,0.15,0.5]});
+  observer.observe(node);return()=>observer.disconnect();
+ },[video]);
+ React.useEffect(()=>{const node=videoRef.current;if(!node)return;if(visible){const play=node.play();if(play&&play.catch)play.catch(()=>{});}else node.pause();},[visible]);
  return video
-  ? <video src={src} poster={item.thumbnail||undefined} muted loop autoPlay playsInline preload="metadata" aria-label={item.title||'Featured campaign film'}/>
-  : <img src={optimizedImage(item.thumbnail||src,1400)} alt={item.alt||item.title||'Featured creative work'} loading="lazy" decoding="async"/>;
+  ? <video ref={videoRef} src={src} poster={item.thumbnail||undefined} muted loop playsInline preload={near?'auto':'metadata'} aria-label={item.title||'Featured campaign film'}/>
+  : <img src={optimizedImage(item.thumbnail||src,1400)} alt={item.alt||item.title||'Featured creative work'} decoding="async"/>;
 }
 
 export default function WorkCollage(){
