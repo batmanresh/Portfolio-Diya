@@ -126,7 +126,6 @@ function ProjectPage({project,index,total,onClose,onNext,onPrevious}){
  .case-gallery-item{animation:none}
  .case-media{border-radius:2px}
  @media(max-width:760px){.case-gallery-item.portrait,.case-gallery-item.landscape,.case-gallery-item.square{grid-column:span 6}}
-`}
  /* Editorial project archive — applies inside an opened project only */
  .case-gallery{max-width:1320px;margin:0 auto}
  .case-gallery-heading{padding-bottom:22px;border-bottom:1px solid #edc6d8}
@@ -164,7 +163,7 @@ function ProjectPage({project,index,total,onClose,onNext,onPrevious}){
   .case-gallery-item.editorial-asset-0,.case-gallery-item.editorial-asset-1,.case-gallery-item.editorial-asset-2,.case-gallery-item.editorial-asset-3,.case-gallery-item.editorial-asset-4,.case-gallery-item.editorial-asset-5{grid-column:1/-1;margin-top:0}
   .case-gallery-item.editorial-asset-0 .case-media,.case-gallery-item.editorial-asset-1 .case-media,.case-gallery-item.editorial-asset-2 .case-media,.case-gallery-item.editorial-asset-3 .case-media,.case-gallery-item.editorial-asset-4 .case-media,.case-gallery-item.editorial-asset-5 .case-media{aspect-ratio:4/3}
  }
-</style>
+`}</style>
  <header className="case-masthead"><button onClick={onClose}>← All projects</button><div className="case-masthead-brand">diya<span>✳</span>studio</div><button onClick={onClose}>Close ×</button></header>
  <div className="case-page-inner"><div className="case-topline"><span>THE CREATIVE FILES / {number}</span><span>Strategy · Storytelling · Execution</span></div>
  <section className="case-intro"><div><div className="case-eyebrow">PROJECT {number} / {project.client||'Independent work'}</div><h1>{project.label}</h1><p className="case-intro-deck">{project.headline}</p></div><div className="case-facts"><div className="case-fact"><small>Brand</small><strong>{project.client||'Independent project'}</strong></div><div className="case-fact"><small>My role</small><strong>{project.role||'Strategy & creative'}</strong></div><div className="case-fact"><small>Focus</small><strong>{(project.subcats||[]).slice(0,2).join(' · ')||'Brand storytelling'}</strong></div></div></section>
