@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
 :root{--ink:#35152d;--muted:#80566f;--pink:#ec4f9b;--pink-soft:#fbddeb;--cream:#fff6fa;--lilac:#eee2ff;--butter:#fff0c9;--display:'Outfit',Arial,sans-serif;--sans:'DM Sans',Arial,sans-serif;--serif:'Outfit',Arial,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px;background:var(--cream)}body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}button,input,textarea,select{font:inherit}button{cursor:pointer}a{color:inherit}::selection{background:#e7c5d1;color:#30232b}img,video{max-width:100%}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
