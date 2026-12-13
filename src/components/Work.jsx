@@ -229,7 +229,6 @@ export default function Work(){
  @media(max-width:760px){.work-heading{padding:54px 0 45px}.work-heading p{margin-top:25px}.work-grid{row-gap:48px}}
  @media(max-width:500px){.work-playground{padding-top:85px}.work-grid{gap:42px}.project-card-info{padding-top:15px}}
 
- `}
  /* Editorial art direction — asymmetric campaign index */
  .work-playground:before{content:'SELECTED';right:-.02em;top:35px;font:400 clamp(100px,20vw,270px)/.8 var(--display);letter-spacing:-.085em;color:#fbe4ee;transform:none;white-space:nowrap}
  .work-topline{border-bottom:1px solid #e8b9d0;font-weight:500;letter-spacing:2px}
@@ -270,7 +269,7 @@ export default function Work(){
  @media(max-width:500px){.work-grid{grid-template-columns:1fr;row-gap:42px}.project-card,.project-card:nth-child(3n+2),.project-card:nth-child(3n+3),.project-card:nth-child(4n+2),.project-card:nth-child(4n+3),.project-card:nth-child(4n){grid-column:1;margin:0}.project-card:nth-child(even){margin-top:0}.project-card-visual,.project-card:nth-child(3n+2) .project-card-visual,.project-card:nth-child(3n+3) .project-card-visual{aspect-ratio:4/3;height:auto}.project-card-detail{width:86px;height:108px;right:-7px;bottom:-12px}.project-card-info h3{font-size:32px}}
  @media(prefers-reduced-motion:reduce){.project-card-visual>img,.project-card-visual>video{transition:none}}
 
- </style>
+ `}</style>
  <div className="work-playground-inner"><div className="work-topline"><span>02 / THE PORTFOLIO PLAYGROUND</span><span>{String(visible.length).padStart(2,'0')} STORIES · CLICK TO EXPLORE ↘</span></div>
  <div className="work-heading"><div><div className="work-kicker">A little strategy. A lot of imagination.</div><h2>Made to <span>move.</span></h2></div><p>Campaigns, content worlds and brand moments — each one with a thought behind the pretty.</p></div>
  {categories.length>1&&<div className="work-filters"><span className="work-filters-label">Find your flavour</span>{categories.map(c=><button key={c} className={filter===c?'active':''} onClick={()=>setFilter(c)}>{c==='All'?'Everything ✳':c}</button>)}</div>}
