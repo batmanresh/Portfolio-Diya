@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { getContent } from '../content/content';
+const optimizedImage=(src)=>typeof src==='string'&&src.includes('res.cloudinary.com')?src.replace(/\\/image\\/upload\\/(?:[^/]+\\/)?(?=v\\d+\\/)/, '/image/upload/f_auto,q_auto:good,w_240,c_limit/'):src;
 
 export default function Hero() {
   const [primaryHover, setPrimaryHover] = useState(false);
