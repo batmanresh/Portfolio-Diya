@@ -1,4 +1,4 @@
-import React,{useEffect,useState} from 'react';
+import React,{useEffect,useRef,useState} from 'react';
 import Hero from './components/Hero';
 import WorkCollage from './components/WorkCollage';
 import About from './components/About';
@@ -7,8 +7,21 @@ import Results from './components/Results';
 import Contact from './components/Contact';
 
 export default function App(){
- const [progress,setProgress]=useState(0),[menu,setMenu]=useState(false);
- useEffect(()=>{const onScroll=()=>{const max=document.documentElement.scrollHeight-window.innerHeight;setProgress(max>0?window.scrollY/max*100:0)};window.addEventListener('scroll',onScroll,{passive:true});return()=>window.removeEventListener('scroll',onScroll)},[]);
+ const [menu,setMenu]=useState(false),progressRef=useRef(null);
+ useEffect(()=>{
+  let frame=0;
+  const update=()=>{
+   if(frame)return;
+   frame=window.requestAnimationFrame(()=>{
+    frame=0;
+    const max=document.documentElement.scrollHeight-window.innerHeight;
+    const value=max>0?Math.min(100,Math.max(0,window.scrollY/max*100)):0;
+    if(progressRef.current)progressRef.current.style.width=value+'%';
+   });
+  };
+  update();window.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);
+  return()=>{window.removeEventListener('scroll',update);window.removeEventListener('resize',update);if(frame)window.cancelAnimationFrame(frame)};
+ },[]);
  const links=[['About','#about'],['Selected work','#work'],['Experience','#resume'],['Contact','#contact']];
  return <div className="portfolio-shell">
   <style>{`
@@ -21,7 +34,7 @@ export default function App(){
    .site-mobile{position:fixed;z-index:1090;top:78px;left:0;right:0;padding:22px 26px 28px;background:#fff6fa;border-bottom:1px solid #f0c9dc;display:grid;gap:18px}.site-mobile a{text-decoration:none;font:800 13px var(--sans);letter-spacing:1px;text-transform:uppercase}
    @media(max-width:720px){.site-links{display:none}.site-menu{display:block}}
   `}</style>
-  <div className="site-progress" style={{width:progress+'%'}}/>
+  <div ref={progressRef} className="site-progress" style={{width:'0%'}}/>
   <header className="site-nav"><a className="site-logo" href="#hero">diya<span>shr.</span> <small style={{font:'9px var(--sans)',letterSpacing:2,color:'#a88c9b'}}>PORTFOLIO</small></a>
    <nav className="site-links">{links.map(([label,href])=><a key={href} href={href}>{label}</a>)}<a className="site-hire" href="#contact">Let’s talk ↗</a></nav>
    <button className="site-menu" aria-label="Toggle navigation" onClick={()=>setMenu(v=>!v)}>{menu?'×':'☰'}</button>

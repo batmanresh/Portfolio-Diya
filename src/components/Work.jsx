@@ -1,9 +1,35 @@
-import React,{useEffect,useMemo,useState} from 'react';
+import React,{useEffect,useMemo,useRef,useState} from 'react';
 import {getContent} from '../content/content';
 const isVideo=(src,type)=>type==='video'||(type!=='image'&&(/\.(mp4|webm|mov|ogg)(\?.*)?$/i.test(String(src||'').split('?')[0])||String(src||'').includes('/video/upload/')));
 const srcOf=item=>item.src||item.preview||item.url||'';
+const optimizedImage=(src,width=1400)=>{
+ if(typeof src!=='string'||!src.includes('res.cloudinary.com'))return src;
+ const marker='/image/upload/',markerIndex=src.indexOf(marker);
+ if(markerIndex<0)return src;
+ const tail=src.slice(markerIndex+marker.length).split('/');
+ const versionIndex=tail.findIndex(part=>/^v[0-9]+$/.test(part));
+ if(versionIndex<0)return src;
+ return src.slice(0,markerIndex+marker.length)+'f_auto,q_auto:good,w_'+width+',c_limit/'+tail.slice(versionIndex).join('/');
+};
 const EMPTY_CATEGORY_OPTIONS=[];
-function Media({item}){const src=srcOf(item),video=isVideo(src,item.type);return <div className={'case-media '+(item.orientation==='portrait'?'portrait':item.orientation==='square'?'square':'landscape')}>{video?<video src={src} poster={item.thumbnail||undefined} controls autoPlay muted loop playsInline preload="auto"/>:<img src={src} alt={item.caption||item.title||'Campaign creative'} loading="lazy"/>}{video&&<span className="case-play-tag">VIDEO ↗</span>}</div>}
+function Media({item}){
+ const src=srcOf(item),video=isVideo(src,item.type),videoRef=useRef(null);
+ const [near,setNear]=useState(false),[visible,setVisible]=useState(false);
+ useEffect(()=>{
+  if(!video||!videoRef.current)return;
+  const node=videoRef.current;
+  const observer=new IntersectionObserver(([entry])=>{
+   setNear(entry.isIntersecting||entry.boundingClientRect.top<window.innerHeight+900);
+   setVisible(entry.isIntersecting&&entry.intersectionRatio>=0.15);
+  },{rootMargin:'900px 0px',threshold:[0,0.15,0.5]});
+  observer.observe(node);return()=>observer.disconnect();
+ },[video]);
+ useEffect(()=>{const node=videoRef.current;if(!node)return;if(visible){const play=node.play();if(play&&play.catch)play.catch(()=>{});}else node.pause();},[visible]);
+ return <div className={'case-media '+(item.orientation==='portrait'?'portrait':item.orientation==='square'?'square':'landscape')}>
+  {video?<video ref={videoRef} src={src} poster={item.thumbnail||undefined} controls muted loop playsInline preload={near?'auto':'metadata'}/>:<img src={optimizedImage(src,1400)} alt={item.caption||item.title||'Campaign creative'} decoding="async"/>}
+  {video&&<span className="case-play-tag">VIDEO ↗</span>}
+ </div>;
+}
 function ProjectPage({project,index,total,onClose,onNext,onPrevious}){
  const [filter,setFilter]=useState('All'),media=project.assets||[],tags=[...new Set(media.flatMap(x=>x.tags||[]).filter(Boolean))],shown=filter==='All'?media:media.filter(x=>(x.tags||[]).includes(filter)),number=String(index+1).padStart(2,'0');
  useEffect(()=>{const old=document.body.style.overflow;document.body.style.overflow='hidden';const key=e=>{if(e.key==='Escape')onClose();if(e.key==='ArrowRight')onNext();if(e.key==='ArrowLeft')onPrevious()};window.addEventListener('keydown',key);return()=>{document.body.style.overflow=old;window.removeEventListener('keydown',key)}},[onClose,onNext,onPrevious]);
@@ -104,7 +130,7 @@ function ProjectPage({project,index,total,onClose,onNext,onPrevious}){
  <header className="case-masthead"><button onClick={onClose}>← All projects</button><div className="case-masthead-brand">diya<span>✳</span>studio</div><button onClick={onClose}>Close ×</button></header>
  <div className="case-page-inner"><div className="case-topline"><span>THE CREATIVE FILES / {number}</span><span>Strategy · Storytelling · Execution</span></div>
  <section className="case-intro"><div><div className="case-eyebrow">PROJECT {number} / {project.client||'Independent work'}</div><h1>{project.label}</h1><p className="case-intro-deck">{project.headline}</p></div><div className="case-facts"><div className="case-fact"><small>Brand</small><strong>{project.client||'Independent project'}</strong></div><div className="case-fact"><small>My role</small><strong>{project.role||'Strategy & creative'}</strong></div><div className="case-fact"><small>Focus</small><strong>{(project.subcats||[]).slice(0,2).join(' · ')||'Brand storytelling'}</strong></div></div></section>
- <div className="case-hero-image">{project.cover&&<img src={project.cover} alt={project.label+' campaign cover'}/>}<span className="case-hero-folio">THE BIG IDEA {number}</span></div>
+ <div className="case-hero-image">{project.cover&&<img src={optimizedImage(project.cover,1600)} alt={project.label+' campaign cover'} decoding="async"/>}<span className="case-hero-folio">THE BIG IDEA {number}</span></div>
  
  <section className="case-gallery"><div className="case-gallery-heading"><div><div className="case-section-label">THE CAMPAIGN ARCHIVE</div><h2>The work. <i>In focus.</i></h2></div><span className="case-gallery-count">{String(shown.length).padStart(2,'0')} ASSETS</span></div>
  {tags.length>0&&<div className="case-filters"><button className={filter==='All'?'active':''} onClick={()=>setFilter('All')}>All work</button>{tags.map(tag=><button key={tag} className={filter===tag?'active':''} onClick={()=>setFilter(tag)}>{tag}</button>)}</div>}
@@ -126,7 +152,7 @@ const assetTagAliases={
  'Influencer Marketing':'Influencer Content',
 };
 const normalizeAssetTags=(tags,allowed)=>[...new Set((tags||[]).map(tag=>assetTagAliases[tag]||tag).filter(tag=>allowed.includes(tag)))];
-function ProjectCard({project,index,onOpen,style}){const count=project.assets.length;return <button style={style} className={'project-card card-tone-'+index%5} onClick={onOpen} aria-label={'Open '+project.label+' case study'}><div className="project-card-visual">{project.cover?<img src={project.cover} alt={project.label+' project'} loading="lazy"/>:<div className="project-card-placeholder">✳</div>}<span className="project-card-index">NO. {String(index+1).padStart(2,'0')}</span><span className="project-card-sticker">OPEN THE STORY ↗</span><span className="project-card-spark">✳</span></div><div className="project-card-info"><div><small>{project.client||'Selected project'} · {project.subcats?.[0]||'Creative direction'}</small><h3>{project.label}</h3><p>{project.headline}</p></div><span className="project-card-count">{String(count).padStart(2,'0')}<small>ASSETS</small></span></div></button>}
+function ProjectCard({project,index,onOpen,style}){const count=project.assets.length;return <button style={style} className={'project-card card-tone-'+index%5} onClick={onOpen} aria-label={'Open '+project.label+' case study'}><div className="project-card-visual">{project.cover?<img src={optimizedImage(project.cover,1200)} alt={project.label+' project'} loading="lazy" decoding="async"/>:<div className="project-card-placeholder">✳</div>}<span className="project-card-index">NO. {String(index+1).padStart(2,'0')}</span><span className="project-card-sticker">OPEN THE STORY ↗</span><span className="project-card-spark">✳</span></div><div className="project-card-info"><div><small>{project.client||'Selected project'} · {project.subcats?.[0]||'Creative direction'}</small><h3>{project.label}</h3><p>{project.headline}</p></div><span className="project-card-count">{String(count).padStart(2,'0')}<small>ASSETS</small></span></div></button>}
 export default function Work(){
  const [filter,setFilter]=useState('All'),[active,setActive]=useState(null);
  const categorySettings=useMemo(()=>getContent('categories'),[]);
