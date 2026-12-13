@@ -229,6 +229,7 @@ export default function Hero() {
                     src={src}
                     alt={`client logo ${i % clients.length + 1}`}
                     loading="lazy"
+                    decoding="async"
                     style={{
                       width: '100%',
                       height: '100%',
