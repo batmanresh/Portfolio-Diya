@@ -217,6 +217,7 @@ export default function Results() {
                       src={t.image}
                       alt={t.name}
                       loading="lazy"
+                      decoding="async"
                       style={{
                         width: '42px',
                         height: '42px',
