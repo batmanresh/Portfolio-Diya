@@ -2,7 +2,15 @@ import React,{useEffect,useMemo,useState} from 'react';
 import {getContent} from '../content/content';
 const isVideo=(src,type)=>type==='video'||(type!=='image'&&(/\.(mp4|webm|mov|ogg)(\?.*)?$/i.test(String(src||'').split('?')[0])||String(src||'').includes('/video/upload/')));
 const srcOf=item=>item.src||item.preview||item.url||'';
-const optimizedImage=(src,width=1400)=>typeof src==='string'&&src.includes('res.cloudinary.com')?src.replace(/\\/image\\/upload\\/(?:[^/]+\\/)?(?=v\\d+\\/)/, '/image/upload/f_auto,q_auto:good,w_'+width+',c_limit/'):src;
+const optimizedImage=(src,width=1400)=>{
+ if(typeof src!=='string'||!src.includes('res.cloudinary.com'))return src;
+ const marker='/image/upload/',markerIndex=src.indexOf(marker);
+ if(markerIndex<0)return src;
+ const tail=src.slice(markerIndex+marker.length).split('/');
+ const versionIndex=tail.findIndex(part=>/^v[0-9]+$/.test(part));
+ if(versionIndex<0)return src;
+ return src.slice(0,markerIndex+marker.length)+'f_auto,q_auto:good,w_'+width+',c_limit/'+tail.slice(versionIndex).join('/');
+};
 const EMPTY_CATEGORY_OPTIONS=[];
 function Media({item}){const src=srcOf(item),video=isVideo(src,item.type);return <div className={'case-media '+(item.orientation==='portrait'?'portrait':item.orientation==='square'?'square':'landscape')}>{video?<video src={src} poster={item.thumbnail||undefined} controls autoPlay muted loop playsInline preload="auto"/>:<img src={optimizedImage(src,1400)} alt={item.caption||item.title||'Campaign creative'} loading="lazy" decoding="async"/>}{video&&<span className="case-play-tag">VIDEO ↗</span>}</div>}
 function ProjectPage({project,index,total,onClose,onNext,onPrevious}){
