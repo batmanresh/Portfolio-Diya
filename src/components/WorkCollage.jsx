@@ -1,7 +1,15 @@
 import React from 'react';
 import {getContent} from '../content/content';
 
-const optimizedImage=(src,width=1400)=>typeof src==='string'&&src.includes('res.cloudinary.com')?src.replace(/\\/image\\/upload\\/(?:[^/]+\\/)?(?=v\\d+\\/)/, '/image/upload/f_auto,q_auto:good,w_'+width+',c_limit/'):src;\nconst isVideo=src=>/\.(mp4|webm|mov|ogg)(\?.*)?$/i.test(String(src||'').split('?')[0])||String(src||'').includes('/video/upload/');
+const optimizedImage=(src,width=1400)=>{
+ if(typeof src!=='string'||!src.includes('res.cloudinary.com'))return src;
+ const marker='/image/upload/',markerIndex=src.indexOf(marker);
+ if(markerIndex<0)return src;
+ const tail=src.slice(markerIndex+marker.length).split('/');
+ const versionIndex=tail.findIndex(part=>/^v[0-9]+$/.test(part));
+ if(versionIndex<0)return src;
+ return src.slice(0,markerIndex+marker.length)+'f_auto,q_auto:good,w_'+width+',c_limit/'+tail.slice(versionIndex).join('/');
+};\nconst isVideo=src=>/\.(mp4|webm|mov|ogg)(\?.*)?$/i.test(String(src||'').split('?')[0])||String(src||'').includes('/video/upload/');
 function ShowcaseMedia({item}) {
  const src=item.src||item.preview||item.url;
  const video=item.type==='video'||(item.type!=='image'&&isVideo(src));
